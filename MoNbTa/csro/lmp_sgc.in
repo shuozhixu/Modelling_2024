@@ -55,7 +55,7 @@ fix             avgcomp all ave/time ${nEvery} ${nRepeat} ${nMDMC} v_fMo v_fNb v
 
 # set up output
 thermo		100
-thermo_style	custom step cpu temp atoms etotal  pe ke  press lx ly lz f_2[1] f_2[2]		
+thermo_style	custom step cpu temp atoms etotal  pe ke  press lx ly lz f_2[1] f_2[2] v_fMo v_fNb v_fTa
 thermo_modify	flush yes
 dump 		1 all custom 1000 sgc.*.dump id type x y z
 
