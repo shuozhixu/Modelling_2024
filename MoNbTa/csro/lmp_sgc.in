@@ -51,13 +51,21 @@ run             ${nMDMC}
 group Mo type 1
 group Nb type 2
 group Ta type 3
-#group Fe type 3
-#group Cu type 4
 
 variable fMo equal count(Mo)/atoms
 variable fNb equal count(Nb)/atoms
 variable fTa equal count(Ta)/atoms
-#variable fFe equal count(Fe)/atoms
-#variable fCu equal count(Cu)/atoms
 
-print "${MUNb} ${MUTa} ${fMo} ${fNb}  ${fTa}" append statistics.dat
+# ---- average over the last nAvg steps ----
+variable	nAvg equal 10000          # average the composition over the last nAvg steps
+variable	nEvery equal 20           # sample every nEvery steps (same as nMD)
+variable        nRepeat equal ${nAvg}/${nEvery}
+variable        avgStart equal ${nMDMC}-${nAvg}
+fix             avgcomp all ave/time ${nEvery} ${nRepeat} ${nMDMC} v_fMo v_fNb v_fTa start ${avgStart}
+
+# composition averaged over the last nAvg steps
+variable        avgMo equal f_avgcomp[1]
+variable        avgNb equal f_avgcomp[2]
+variable        avgTa equal f_avgcomp[3]
+
+print "${MUNb} ${MUTa} ${avgMo} ${avgNb}  ${avgTa}" append statistics.dat
